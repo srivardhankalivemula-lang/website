@@ -1,0 +1,21 @@
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+@keyframes drift { 0%,100%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(4%,-3%,0) scale(1.15)} }
+@keyframes rise { from{transform:translate3d(0,0,0) rotate(-3deg)} 50%{transform:translate3d(18px,-70vh,0) rotate(3deg)} to{transform:translate3d(-8px,-135vh,0) rotate(-3deg)} }
+@keyframes flicker { 0%,100%{transform:scale(1,1) rotate(-2deg)} 25%{transform:scale(.9,1.12) rotate(2deg)} 50%{transform:scale(1.05,.95) rotate(-1deg)} 75%{transform:scale(.95,1.08) rotate(1.5deg)} }
+@keyframes smoke { 0%{opacity:.7;transform:translateY(0) scale(.6)} 100%{opacity:0;transform:translateY(-46px) scale(2)} }
+@keyframes pulseHeart { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; animation: drift 14s ease-in-out infinite; will-change: transform; }
+.balloon { position:absolute; bottom:-30vh; width:clamp(46px,7vw,84px); aspect-ratio:.82; border-radius:50% 50% 50% 50%/58% 58% 42% 42%; animation: rise var(--d,18s) linear infinite; animation-delay: var(--delay,0s); box-shadow: inset -8px -10px 18px rgba(0,0,0,.08), inset 8px 8px 14px rgba(255,255,255,.55); will-change: transform; }
+.balloon::after { content:''; position:absolute; left:50%; top:100%; width:1px; height:90px; background:linear-gradient(rgba(150,100,120,.5),transparent); }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .5s ease-in-out infinite; transition: opacity .35s; }
+.flame.out { opacity: 0; animation: none; }
+.smoke { transform-box: fill-box; transform-origin:center; animation: smoke 2s ease-out infinite; }
+.bob { animation: bob 4s ease-in-out infinite; }
+.heart-pulse { animation: pulseHeart 1s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .balloon, .flame, .smoke, .bob, .heart-pulse, body::after { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
